@@ -1,0 +1,10 @@
+[
+  {"question": "Who led the first European voyage by sea from Europe to India?", "lang": "en", "expected_topic": "Vasco da Gama"},
+  {"question": "Who organised the Spanish expedition that first circumnavigated the Earth?", "lang": "en", "expected_topic": "Ferdinand Magellan"},
+  {"question": "Which Portuguese prince sponsored early exploration of the African coast?", "lang": "en", "expected_topic": "Henry the Navigator"},
+  {"question": "Who crossed the Atlantic in 1492 on a voyage sponsored by Spain?", "lang": "en", "expected_topic": "Christopher Columbus"},
+  {"question": "من هو المستكشف الذي وصل إلى الهند عن طريق البحر؟", "lang": "ar", "expected_topic": "Vasco da Gama"},
+  {"question": "ما هو طريق سانتياغو للحج؟", "lang": "ar", "expected_topic": "Camino de Santiago"},
+  {"question": "What is the capital of Australia?", "lang": "en", "expected_topic": null},
+  {"question": "How do I bake sourdough bread?", "lang": "en", "expected_topic": null}
+]
