@@ -70,7 +70,7 @@ def main():
                 continue
             page_title, text, url = result
             chunks = chunk(text)
-            embeddings = model.encode(chunks, normalize_embeddings=True).tolist()
+            embeddings = model.encode([PASSAGE_PREFIX + c for c in chunks], normalize_embeddings=True).tolist()
             col.add(
                 ids=[f"{lang}:{topic}:{i}" for i in range(len(chunks))],
                 documents=chunks,

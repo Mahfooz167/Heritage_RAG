@@ -20,7 +20,7 @@ def _load():
 def retrieve(query, k=TOP_K):
     """Semantic search: embed the query, return the k nearest chunks with similarity scores."""
     model, col = _load()
-    emb = model.encode([query], normalize_embeddings=True).tolist()
+    emb = model.encode([QUERY_PREFIX + query], normalize_embeddings=True).tolist()
     res = col.query(query_embeddings=emb, n_results=k)
     hits = []
     for doc, meta, dist in zip(res["documents"][0], res["metadatas"][0], res["distances"][0]):
