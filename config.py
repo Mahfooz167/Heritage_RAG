@@ -27,7 +27,7 @@ TOP_K = 5
 
 # Trustworthy-AI guard: if the best retrieved passage is less similar than this,
 # the system refuses instead of guessing. Tune it using eval.py.
-MIN_SCORE = 0.80  # e5 scores are higher than other models; eval.py suggests a value
+MIN_SCORE = 0.83  # e5 scores are higher than other models; eval.py suggests a value
 
 LLM_MODEL = os.getenv("LLM_MODEL", "claude-sonnet-5-5")
 USER_AGENT = "HeritageRAG/1.0 (research prototype; contact: ansarimahfooz167@gmail.com)"
