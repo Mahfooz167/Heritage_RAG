@@ -1,31 +1,34 @@
-# Heritage Explorer: multilingual, trustworthy RAG for cultural heritage
+# Heritage Explorer
 
-A retrieval-augmented generation (RAG) prototype that answers questions about maritime exploration and
-cultural-route heritage in English and Arabic, using only validated, cited sources.
+A small multilingual (English/Arabic) RAG prototype. You ask a question about maritime exploration; it answers with numbered citations to the source passages, or refuses if nothing relevant is found.
 
-Built as a prototype for the kind of application described in the UCD AGREE project
-(Routes of the Great Atlantic Explorations).
+I built it as hands-on practice with RAG, multilingual embeddings and source-grounded answers.
 
-## What it demonstrates
-- **LLMs and Generative AI**: answer generation with an LLM, constrained to retrieved sources (Anthropic API; works without a key in extractive mode)
-- **RAG, semantic search, embeddings, vector database**: multilingual sentence embeddings stored in ChromaDB, cosine-similarity retrieval
-- **Multilingual NLP**: English and Arabic articles and questions share one embedding space (cross-lingual retrieval)
-- **Trustworthy AI and information provenance**: every chunk keeps source URL, language and retrieval date; every claim carries a citation number; citations are validated; the system refuses when no relevant source exists
-- **Evaluation**: `eval.py` reports Hit@k, MRR, per-language hit rate and refusal accuracy
-- **AI application development**: Gradio web interface (`app.py`)
+## How it works
+1. `ingest.py` downloads English and Arabic Wikipedia articles for 6 topics (12 pages), splits them into 722 chunks, embeds them with `intfloat/multilingual-e5-small` and stores them in ChromaDB with metadata (topic, language, URL, retrieval date).
+2. `rag.py` embeds the question and retrieves the top 5 chunks by cosine similarity. If the best score is below `MIN_SCORE` (0.83) it refuses. Otherwise an LLM (Anthropic API) answers using only those passages and cites them as [n]. Without an API key it shows the best passage instead.
+3. A simple check confirms every citation number points to a retrieved passage. It does not check that the claim itself is supported.
+4. `app.py` is a Gradio interface.
 
-## Run it
-```bash
+## Results (8 test questions, see `qa.json`)
+- Retrieval Hit@5: 6/6, MRR 0.81 (English 4/4, Arabic 2/2)
+- Refusal of out-of-scope questions: 2/2
+- My first embedding model (`paraphrase-multilingual-MiniLM`) scored only 2/6, because it is trained to match similar sentences, not to find answers. Switching to a retrieval model (e5, which needs "query:"/"passage:" prefixes) fixed it.
+
+## Limitations
+- The test set is tiny and I tuned the threshold on the same questions, so these numbers are indicative, not a benchmark. Only 2 Arabic questions.
+- The sources are Wikipedia, not peer-reviewed material.
+- The citation check is shallow and there is no answer-faithfulness evaluation.
+
+## Run
 pip install -r requirements.txt
-python ingest.py          # downloads articles, embeds them, builds the vector database
-python eval.py            # evaluates retrieval and the refusal guard
-export ANTHROPIC_API_KEY=your_key   # optional: enables LLM answers; omit for extractive mode
-python app.py             # opens the web app
-```
+python ingest.py
+python eval.py
+python app.py
+(Optional: set ANTHROPIC_API_KEY for LLM answers.)
 
-## Files
-`config.py` settings and topics · `ingest.py` fetch, chunk, embed, store · `rag.py` retrieve, generate, verify ·
-`app.py` interface · `qa.json` + `eval.py` evaluation
+## Development note
+I developed this with AI assistance (Claude), then ran the pipeline, evaluated it, and tuned the model and threshold myself.
 
-## Limitations and next steps
-Small corpus (Wikipedia articles). Next: add reputable heritage sources, a re-ranker, answer-faithfulness scoring, more languages.
+## Next steps
+Better sources (heritage archives), a re-ranker, faithfulness evaluation, more languages and a larger test set.
